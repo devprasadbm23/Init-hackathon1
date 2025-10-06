@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestational Diabetes Risk Predictor | Maatri Suraksha</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* DARK THEME DEFAULT */
+      --bg-primary: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #0a0a0a 100%);
+      --bg-secondary: rgba(26, 26, 26, 0.9);
+      --bg-header: rgba(0, 0, 0, 0.85);
+      --text-primary: #e8e8e8;
+      --text-secondary: #d4d4d4;
+      --accent-gold: #ffc107;
+      --accent-gold-light: #ffeb3b;
+      --border-color: rgba(255, 193, 7, 0.3);
+      --shadow-glow: rgba(255, 193, 7, 0.15);
+    }
+
+    /* LIGHT THEME OVERRIDES */
+    [data-theme="light"] {
+      --bg-primary: linear-gradient(135deg, #ffffff 0%, #f6f6f6 50%, #ececec 100%);
+      --bg-secondary: rgba(255, 255, 255, 0.9);
+      --bg-header: rgba(250, 250, 250, 0.85);
+      --text-primary: #111;
+      --text-secondary: #333;
+      --accent-gold: #e6b800;
+      --accent-gold-light: #ffd54f;
+      --border-color: rgba(230, 184, 0, 0.4);
+      --shadow-glow: rgba(230, 184, 0, 0.15);
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.6s ease, color 0.6s ease;
+    }
+
+    header {
+      background: var(--bg-header);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 30px var(--shadow-glow);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      border-bottom: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+    }
+
+    nav .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light));
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: var(--accent-gold);
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    .theme-toggle {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      border-radius: 50px;
+      padding: 8px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      font-size: 1.2rem;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px var(--shadow-glow);
+    }
+
+    .theme-icon {
+      color: var(--accent-gold);
+      transition: transform 0.3s ease;
+    }
+
+    .form-card {
+      background: var(--bg-secondary);
+      -webkit-backdrop-filter: blur(15px);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2.5rem;
+      width: 90%;
+      max-width: 650px;
+      box-shadow: 0 15px 40px var(--shadow-glow);
+      margin: 3rem auto;
+      animation: fadeIn 1s ease;
+      transition: all 0.6s ease;
+    }
+
+    .form-card h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.8rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: rgba(40, 40, 40, 0.8);
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      margin-bottom: 1rem;
+    }
+
+    [data-theme="light"] input,
+    [data-theme="light"] select {
+      background: #fff;
+      color: #000;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent-gold);
+      outline: none;
+      box-shadow: 0 0 10px var(--shadow-glow);
+    }
+
+    button {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--accent-gold), #ffb300);
+      color: #000;
+      border: none;
+      border-radius: 15px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255, 193, 7, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .result {
+      margin-top: 1.5rem;
+      padding: 1.2rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .result-plot {
+      width: 100%;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.2);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body data-theme="dark">
+  <!-- NAVBAR -->
+  <header>
+    <nav>
+      <div class="logo" onclick="window.location.href='/'">Maatri Suraksha</div>
+      <ul>
+        <li><a href="/dashboard-assist">Home</a></li>
+        <li><a href="/logout">Logout</a></li>
+        <li>
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <i class="theme-icon fas fa-sun"></i>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN FORM -->
+  <div class="form-card">
+    <h1><i class="fa-solid fa-heart-pulse"></i> Gestational Diabetes Risk Predictor</h1>
+    <form method="post" action="/gestation">
+      <label>Age (years):</label>
+      <input type="number" step="any" name="Age" placeholder="e.g. 32" required>
+
+      <label>BMI:</label>
+      <input type="number" step="any" name="BMI" placeholder="e.g. 28.4" required>
+
+      <label>Blood Sugar (mg/dL):</label>
+      <input type="number" step="any" name="Blood_Sugar" placeholder="e.g. 145.0" required>
+
+      <label for="preExistingConditions">Pre-existing Conditions:</label>
+      <select id="preExistingConditions" name="Pre_Existing_Conditions" required>
+        <option value="">Select...</option>
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+      </select>
+
+      <label>Gravidity (number of pregnancies):</label>
+      <input type="number" step="1" name="Gravidity" placeholder="e.g. 3" required>
+
+      <label>Parity (number of births):</label>
+      <input type="number" step="1" name="Parity" placeholder="e.g. 1" required>
+
+      <button type="submit">Predict Risk</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+      <h3>Prediction: {{ result }}</h3>
+    </div>
+    {% endif %}
+
+    {% if plot_url %}
+    <div class="result">
+      <img src="{{ plot_url }}" alt="Result plot" class="result-plot">
+    </div>
+    {% endif %}
+  </div>
+
+  <script>
+    // THEME TOGGLE FUNCTIONALITY
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.querySelector(".theme-icon");
+    const body = document.body;
+
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    body.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = body.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+
+    function updateThemeIcon(theme) {
+      themeIcon.className = theme === 'dark' ? 'theme-icon fas fa-sun' : 'theme-icon fas fa-moon';
+    }
+  </script>
+</body>
+</html>

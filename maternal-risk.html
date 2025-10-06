@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maternal Health Risk Prediction | MCH Health Monitor</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #0a0a0a 100%);
+      --bg-secondary: rgba(26, 26, 26, 0.9);
+      --bg-header: rgba(0, 0, 0, 0.85);
+      --text-primary: #e8e8e8;
+      --text-secondary: #d4d4d4;
+      --accent-gold: #ffc107;
+      --accent-gold-light: #ffeb3b;
+      --border-color: rgba(255, 193, 7, 0.3);
+      --shadow-glow: rgba(255, 193, 7, 0.15);
+      --input-bg: rgba(40, 40, 40, 0.8);
+    }
+
+    /* Light Mode Variables */
+    [data-theme="light"] {
+      --bg-primary: linear-gradient(135deg, #f5f5f5 0%, #ffffff 50%, #fafafa 100%);
+      --bg-secondary: rgba(255, 255, 255, 0.95);
+      --bg-header: rgba(255, 255, 255, 0.9);
+      --text-primary: #2c2c2c;
+      --text-secondary: #4a4a4a;
+      --accent-gold: #f39c12;
+      --accent-gold-light: #f1c40f;
+      --border-color: rgba(243, 156, 18, 0.3);
+      --shadow-glow: rgba(243, 156, 18, 0.15);
+      --input-bg: rgba(245, 245, 245, 0.9);
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    header {
+      background: var(--bg-header);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 30px var(--shadow-glow);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      border-bottom: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+    }
+
+    nav .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      cursor: pointer;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light));
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: var(--accent-gold);
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    .theme-toggle {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      border-radius: 50px;
+      padding: 8px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      font-size: 1.2rem;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px var(--shadow-glow);
+    }
+
+    .theme-icon {
+      color: var(--accent-gold);
+      transition: transform 0.3s ease;
+    }
+
+    .form-card {
+      background: var(--bg-secondary);
+      -webkit-backdrop-filter: blur(15px);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2.5rem;
+      width: 90%;
+      max-width: 650px;
+      box-shadow: 0 15px 40px var(--shadow-glow);
+      margin: 3rem auto;
+      animation: fadeIn 1s ease;
+      transition: all 0.3s ease;
+    }
+
+    .form-card h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+      transition: color 0.3s ease;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px var(--shadow-glow);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--accent-gold), #ffb300);
+      color: #000;
+      border: none;
+      border-radius: 15px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255, 193, 7, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(255, 193, 7, 0.5);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .result-box {
+      margin-top: 1.5rem;
+      padding: 1.2rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      display: none;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    [data-theme="light"] .result-box {
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    .result-box.active { display: block; }
+    .result-box.low { border-left: 5px solid #00c853; }
+    .result-box.medium { border-left: 5px solid #ffeb3b; }
+    .result-box.high { border-left: 5px solid #ff1744; }
+
+    #riskGraph, #linePlot {
+      margin-top: 1rem;
+      width: 100%;
+      border-radius: 12px;
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body data-theme="dark">
+  <!-- HEADER with NAVBAR -->
+  <header id="header">
+    <nav>
+      <div class="logo" onclick="window.location.href='/'">Maatri Suraksha</div>
+      <ul>
+        <li><a href="/dashboard-assist">Home</a></li>
+        <li><a href="/logout">Logout</a></li>
+        <li>
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <i class="theme-icon fas fa-sun"></i>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN FORM -->
+  <div class="form-card">
+    <h1><i class="fa-solid fa-stethoscope"></i> Maternal Health Risk Prediction</h1>
+    <form id="maternalForm">
+      <div class="form-group">
+        <label>Age</label>
+        <input type="number" name="age" required title="Enter your age" placeholder="Enter your age">
+      </div>
+
+      <div class="form-group">
+        <label>Diastolic BP</label>
+        <input type="number" name="diastolic" required title="Enter your diastolic blood pressure" placeholder="Enter your diastolic BP">
+      </div>
+
+      <div class="form-group">
+        <label>Systolic BP</label>
+        <input type="number" name="systolic" required title="Enter your systolic blood pressure" placeholder="Enter your systolic BP">
+      </div>
+
+      <div class="form-group">
+        <label>Blood Sugar</label>
+        <input type="number" name="bs" required title="Enter your blood sugar level" placeholder="Enter your blood sugar">
+      </div>
+
+      <div class="form-group">
+        <label>Body Temperature</label>
+        <input type="number" name="body_temp" required title="Enter your body temperature" placeholder="Enter your body temperature">
+      </div>
+
+      <div class="form-group">
+        <label>Heart Rate</label>
+        <input type="number" name="heart_rate" required title="Enter your heart rate" placeholder="Enter your heart rate">
+      </div>
+
+      <button type="submit" class="submit-btn">Analyze Risk</button>
+    </form>
+
+    <!-- Result Box -->
+    <div id="resultBox" class="result-box">
+      <h3>Prediction Result</h3>
+      <p><strong>Risk Level:</strong> <span id="riskLevel">—</span></p>
+      <p><strong>Confidence Score:</strong> <span id="riskScore">—</span></p>
+      <img id="riskGraph" alt="Risk Distribution Graph">
+    </div>
+  </div>
+
+  <!-- JS SCRIPT -->
+  <script>
+    // THEME TOGGLE
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.querySelector(".theme-icon");
+    const body = document.body;
+
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    body.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = body.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      updateThemeIcon(newTheme);
+    });
+
+    function updateThemeIcon(theme) {
+      themeIcon.className = theme === 'dark' ? 'theme-icon fas fa-sun' : 'theme-icon fas fa-moon';
+    }
+
+    // MATERNAL FORM
+    document.getElementById('maternalForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const btn = e.target.querySelector('button');
+      btn.disabled = true; btn.textContent = 'Analyzing...';
+
+      const resultBox = document.getElementById('resultBox');
+      resultBox.className = 'result-box';
+
+      try {
+        const res = await fetch('/predict_maternal_health', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Prediction failed');
+
+        const risk = data.risk || 'Unknown';
+        const score = data.score || '—';
+        document.getElementById('riskLevel').textContent = risk;
+        document.getElementById('riskScore').textContent = score;
+        resultBox.classList.add('active');
+
+        if (risk.toLowerCase().includes('low')) resultBox.classList.add('low');
+        else if (risk.toLowerCase().includes('medium')) resultBox.classList.add('medium');
+        else if (risk.toLowerCase().includes('high')) resultBox.classList.add('high');
+
+        // Risk Pie Chart
+        const graphRes = await fetch('/plot_risk_graph');
+        const graphData = await graphRes.json();
+        if (graphRes.ok && graphData.image_base64) {
+          const graphImg = document.getElementById('riskGraph');
+          graphImg.src = `data:image/png;base64,${graphData.image_base64}`;
+          graphImg.style.display = 'block';
+        }
+
+        // Line Trend Plot
+        const lineRes = await fetch('/plot_line_trend');
+        const lineData = await lineRes.json();
+        if (lineRes.ok && lineData.image_base64) {
+          let lineImg = document.getElementById('linePlot');
+          if (!lineImg) {
+            lineImg = document.createElement('img');
+            lineImg.id = 'linePlot';
+            lineImg.style.width = '100%';
+            lineImg.style.borderRadius = '12px';
+            lineImg.style.marginTop = '1rem';
+            document.getElementById('resultBox').appendChild(lineImg);
+          }
+          lineImg.src = `data:image/png;base64,${lineData.image_base64}`;
+          lineImg.style.display = 'block';
+        }
+
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Analyze Risk';
+      }
+    });
+  </script>
+</body>
+</html>
